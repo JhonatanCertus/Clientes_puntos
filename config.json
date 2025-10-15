@@ -1,0 +1,12 @@
+{
+    "database": {
+        "dsn": "10.162.145.132:C:/ALVIC5/FO5/FDB/FO5.FDB",
+        "user": "SYSDBA",
+        "password": "masterkey",
+        "charset": "UTF8"
+    },
+    "app": {
+        "refresh_rate": 2000,
+        "title": "HMI Grifo"
+    }
+}
