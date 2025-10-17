@@ -66,9 +66,6 @@ def captura():
             importe = totalventa[0] if totalventa else 0
             capturas.append((v_dni, v_serie, v_numalbaran, importe, ult_idturno ))
 
-        print(v_dni)
-        print(f"{despachos} serie: {v_serie}-{v_numalbaran}")
-        print(importe)
 
     except Exception as e:
         print(f"⚠️ Falló conexion, Revisa BD:\n {e}")
@@ -86,8 +83,8 @@ def ptos_detalle(capturas):
         with open(archivo_serv, "a", newline="", encoding="utf-8") as f:
             writer = csv.writer(f)
             for fila in capturas:
-                v_dni, v_serie, v_numalbaran, importe, ult_turnobase = fila
-                writer.writerow([v_dni, (f"{v_serie}-{v_numalbaran}"), importe, ult_turnobase])
+                v_dni, v_serie, v_numalbaran, importe, ult_idturno = fila
+                writer.writerow([v_dni, (f"{v_serie}-{v_numalbaran}"), importe, ult_idturno])
 
 
 if __name__ == "__main__":                                                  #solo se ejecuta la funcion "def registro()" solo si el .py se ejecuta directamente

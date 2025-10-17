@@ -1,13 +1,31 @@
 import os
 import csv
+import pandas as pd
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
 archivo = "clientes_pc01.csv"
 
+def valida_dni(event=None):
+    ndni = in_dni.get().strip()
+    # ========================================================================
+    # Valida si es número ====================================================
+    if not ndni.isdigit():
+        print(f"⚠️ {ndni} no es un DNI válido")
+        return
+    else:
+        pass
+    # ========================================================================
+    # Valida si tiene 8 digitos ==============================================
+    if len(ndni) != 8:
+        print(f"⚠️ El DNI debe tener 8 dígitos")
+    else:
+        pass
+    # ========================================================================
+
 def registro():
     nombre = in_nombre.get().strip()                                     #.strip() sirve para eliminar los espacios en blanco al inicio y fin
-    dni = in_dni.get().strip()
+    dni = in_dni.get().strip()    
     celular = in_celular.get().strip()
 
     if not nombre or not dni or not celular:
@@ -37,6 +55,7 @@ def limpiar():
     in_celular.delete(0,tk.END)
     return
 
+#def puntos():
 
 # ============================================================
 # GUI PRINCIPAL
@@ -50,6 +69,12 @@ root.geometry("770x80")
 tk.Label(root, text="  Dni: ").grid(row=0, column=0, sticky="w")
 in_dni = ttk.Entry(root, width=15)
 in_dni.grid(row=0, column=1)
+
+# ####################################################################################
+# Validación al saltar a nombre
+in_dni.bind("<FocusOut>", valida_dni)
+# ####################################################################################
+
 # ===== columna en blanco
 tk.Label(root, text="").grid(row=0, column=2, sticky="w", padx=8)
 # ===== nombre
@@ -72,8 +97,6 @@ btn_registrar.grid(row=0, column=0, padx=15)
 # ===== boton limpiar dentro del frame
 btn_limpiar = tk.Button(frame_botones, text="Limpiar", command=limpiar)
 btn_limpiar.grid(row=0, column=1, padx=15)
-
-
 
 root.mainloop()
 
